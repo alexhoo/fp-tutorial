@@ -1,0 +1,74 @@
+---
+const chapters = [
+  { id: 'intro',   label: 'Introducción',   section: 'Fundamentos' },
+  { id: 'functor', label: 'Functor',         section: 'Fundamentos' },
+  { id: 'monoid',  label: 'Monoid',          section: 'Fundamentos' },
+  { id: 'maybe',   label: 'Maybe / Option',  section: 'Error Handling' },
+  { id: 'either',  label: 'Either',          section: 'Error Handling' },
+  { id: 'monad',   label: 'Monad (chain)',   section: 'Avanzado' },
+  { id: 'state',   label: 'State',           section: 'Avanzado' },
+  { id: 'compose', label: 'Composición',     section: 'Avanzado' },
+];
+
+const sections = [...new Set(chapters.map(c => c.section))];
+---
+
+<aside
+  class="fixed left-0 top-0 bottom-0 w-56 border-r border-border flex flex-col
+         bg-bg/95 backdrop-blur-md z-10 overflow-y-auto"
+  id="sidebar"
+>
+  <!-- Logo -->
+  <div class="px-6 pt-8 pb-6 border-b border-border">
+    <p class="text-[10px] tracking-[0.18em] uppercase text-accent mb-1.5">Tutorial</p>
+    <h1 class="font-serif text-2xl font-bold text-bright leading-tight">
+      FP en <em class="italic text-accent not-italic">JS</em>
+    </h1>
+    <p class="text-[11px] text-muted mt-1">Algebraic Data Types</p>
+  </div>
+
+  <!-- Nav -->
+  {sections.map(sec => (
+    <div class="py-5">
+      <p class="px-6 text-[10px] tracking-[0.14em] uppercase text-muted mb-1">{sec}</p>
+      {chapters
+        .filter(c => c.section === sec)
+        .map(c => (
+          <a href={`#${c.id}`} class="nav-item" data-nav={c.id}>
+            <span class="nav-dot"></span>
+            {c.label}
+          </a>
+        ))
+      }
+    </div>
+  ))}
+
+  <!-- Footer -->
+  <div class="mt-auto px-6 py-5 border-t border-border">
+    <p class="text-[10px] text-muted leading-relaxed">
+      Implementado con<br/>
+      <span class="text-accent">Astro 5</span> + <span class="text-teal">Tailwind 3</span>
+    </p>
+  </div>
+</aside>
+
+<script>
+  // Intersection Observer for active nav state
+  var items = document.querySelectorAll('[data-nav]');
+  var sections = document.querySelectorAll('section[id]');
+
+  var observer = new IntersectionObserver(
+    function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          items.forEach(function(i) { i.classList.remove('active'); });
+          var active = document.querySelector('[data-nav="' + entry.target.id + '"]');
+          if (active) active.classList.add('active');
+        }
+      });
+    },
+    { threshold: 0.3 }
+  );
+
+  sections.forEach(function(s) { observer.observe(s); });
+</script>

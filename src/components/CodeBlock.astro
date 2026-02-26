@@ -1,0 +1,66 @@
+---
+interface Props {
+  id: string;
+  code: string;
+  label?: string;
+}
+
+const { id, code, label = 'JavaScript' } = Astro.props;
+---
+
+<div class="code-block" data-block={id}>
+  <div class="code-header">
+    <span class="code-lang">{label}</span>
+    <button class="run-btn" data-run={id} aria-label="Ejecutar código">
+      <svg width="10" height="10" viewBox="0 0 10 10" fill="currentColor" aria-hidden="true">
+        <polygon points="2,1 9,5 2,9"/>
+      </svg>
+      Ejecutar
+    </button>
+  </div>
+
+  <pre class="code-pre"><code data-code={id} set:html={code} /></pre>
+
+  <div class="output-panel" data-output={id}></div>
+</div>
+
+<script>
+  document.querySelectorAll('[data-run]').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var id = btn.dataset.run;
+      var codeEl  = document.querySelector('[data-code="' + id + '"]');
+      var outEl   = document.querySelector('[data-output="' + id + '"]');
+      if (!codeEl || !outEl) return;
+
+      // innerText gives us decoded HTML entities → real JS source
+      var raw = codeEl.innerText;
+      outEl.innerHTML = '';
+      outEl.classList.add('visible');
+
+      var logs = [];
+      var origLog = console.log;
+
+      console.log = function() {
+        var args = Array.prototype.slice.call(arguments);
+        logs.push(args.map(function(a) {
+          return typeof a === 'object' ? JSON.stringify(a, null, 2) : String(a);
+        }).join(' '));
+      };
+
+      try {
+        eval(raw);
+        outEl.innerHTML =
+          '<span class="output-label">// output\n</span>' +
+          logs.map(escHtml).join('\n');
+      } catch (e) {
+        outEl.innerHTML = '<span class="output-err">// Error: ' + escHtml(e.message) + '</span>';
+      } finally {
+        console.log = origLog;
+      }
+    });
+  });
+
+  function escHtml(s) {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  }
+</script>

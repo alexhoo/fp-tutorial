@@ -1,0 +1,183 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;1,9..144,300&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-accent:  #c8f542;
+    --color-teal:    #42f5c8;
+    --color-orange:  #f5a742;
+    --color-purple:  #a78bfa;
+    --color-error:   #f56042;
+  }
+
+  * {
+    @apply box-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-bg text-dim font-mono text-sm leading-relaxed;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  }
+
+  ::-webkit-scrollbar { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { @apply bg-border rounded; }
+}
+
+@layer components {
+  /* ── Syntax highlighting ─────────────────────────── */
+  .token-kw   { color: #c792ea; }
+  .token-fn   { color: #82aaff; }
+  .token-str  { color: #c3e88d; }
+  .token-num  { color: #f78c6c; }
+  .token-cm   { @apply text-muted italic; }
+  .token-cl   { color: var(--color-teal); }
+  .token-op   { color: var(--color-accent); }
+  .token-pr   { color: var(--color-orange); }
+
+  /* ── Code block ──────────────────────────────────── */
+  .code-block {
+    @apply rounded-md border border-border overflow-hidden my-6;
+  }
+
+  .code-header {
+    @apply flex items-center justify-between px-4 py-2 bg-surface border-b border-border;
+  }
+
+  .code-lang {
+    @apply text-xs text-muted tracking-wide;
+  }
+
+  .run-btn {
+    @apply flex items-center gap-1.5 bg-accent text-bg text-xs font-medium px-3 py-1 rounded
+           transition-opacity hover:opacity-80 active:scale-95 cursor-pointer border-0;
+    font-family: 'DM Mono', monospace;
+  }
+
+  pre.code-pre {
+    @apply p-5 overflow-x-auto m-0;
+    background: #080a0e;
+  }
+
+  .code-pre code {
+    @apply font-mono text-sm leading-7 text-dim whitespace-pre;
+  }
+
+  .output-panel {
+    @apply hidden border-t border-border px-5 py-3 font-mono text-sm leading-relaxed
+           text-teal whitespace-pre-wrap max-h-48 overflow-y-auto;
+    background: #080a0e;
+  }
+
+  .output-panel.visible { @apply block; }
+  .output-err { color: var(--color-error); }
+  .output-label { @apply text-muted text-xs; }
+
+  /* ── Law box ─────────────────────────────────────── */
+  .law-box {
+    @apply border border-border rounded p-4 my-6 bg-surface text-sm;
+    border-left-width: 3px;
+  }
+
+  .law-title {
+    @apply text-xs tracking-widest uppercase text-muted mb-2;
+  }
+
+  .law-body { @apply text-dim leading-loose; }
+  .law-body code {
+    @apply text-accent bg-accent/10 px-1 py-px rounded text-xs;
+  }
+
+  /* ── Callout ──────────────────────────────────────── */
+  .callout {
+    @apply border border-border rounded p-4 my-6 bg-surface text-sm text-dim;
+  }
+
+  .callout code {
+    @apply text-teal bg-teal/10 px-1 py-px rounded text-xs;
+  }
+
+  /* ── Table ────────────────────────────────────────── */
+  .adt-table {
+    @apply w-full border-collapse text-sm my-6;
+  }
+
+  .adt-table th {
+    @apply text-left px-4 py-2 text-accent text-xs tracking-wide uppercase
+           border-b border-accent/40 font-medium;
+  }
+
+  .adt-table td {
+    @apply px-4 py-2.5 border-b border-border text-dim align-top;
+  }
+
+  .adt-table td code {
+    @apply text-teal bg-teal/10 px-1 py-px rounded text-xs;
+  }
+
+  .adt-table tr:hover td { @apply bg-surface; }
+
+  /* ── Badge ────────────────────────────────────────── */
+  .badge {
+    @apply inline-flex px-3 py-0.5 rounded-full text-xs border;
+  }
+  .badge-green  { @apply border-accent text-accent bg-accent/5; }
+  .badge-teal   { @apply border-teal text-teal bg-teal/5; }
+  .badge-orange { @apply border-orange text-orange bg-orange/5; }
+  .badge-purple { @apply border-purple text-purple bg-purple/5; }
+  .badge-error  { @apply border-error text-error bg-error/5; }
+
+  /* ── Nav item ─────────────────────────────────────── */
+  .nav-item {
+    @apply flex items-center gap-2.5 px-6 py-2 text-muted text-sm
+           border-l-2 border-transparent no-underline
+           transition-all hover:text-bright hover:border-accent hover:bg-accent/5;
+  }
+
+  .nav-item.active {
+    @apply text-bright border-accent bg-accent/5;
+  }
+
+  .nav-dot {
+    @apply w-1.5 h-1.5 rounded-full bg-current flex-shrink-0;
+  }
+
+  /* ── Chapter heading ──────────────────────────────── */
+  .chapter-num {
+    @apply font-serif text-6xl font-light text-border leading-none flex-shrink-0;
+    font-feature-settings: 'tnum';
+    margin-top: -0.4rem;
+  }
+
+  .chapter-title {
+    @apply font-serif text-4xl font-bold text-bright leading-tight;
+  }
+
+  .chapter-type {
+    @apply text-xs tracking-widest uppercase mb-1;
+  }
+
+  .chapter-subtitle {
+    @apply text-xs text-muted mt-0.5;
+  }
+
+  /* ── Inline code in prose ─────────────────────────── */
+  .prose-inline code {
+    @apply font-mono text-xs text-teal bg-teal/10 px-1.5 py-px rounded;
+  }
+
+  /* ── Animations ───────────────────────────────────── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .fade-up { animation: fadeUp 0.5s ease both; }
+}

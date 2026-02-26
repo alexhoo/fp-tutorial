@@ -1,0 +1,15 @@
+---
+interface Props {
+  title?: string;
+  accent?: string;
+}
+
+const { title = 'Leyes', accent = '#c8f542' } = Astro.props;
+---
+
+<div class="law-box" style={`border-left-color: ${accent}`}>
+  <p class="law-title">{title}</p>
+  <div class="law-body leading-loose">
+    <slot />
+  </div>
+</div>

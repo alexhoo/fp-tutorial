@@ -1,0 +1,78 @@
+---
+import Base from '../layouts/Base.astro';
+import Sidebar from '../components/Sidebar.astro';
+import Chapter from '../components/Chapter.astro';
+import CodeBlock from '../components/CodeBlock.astro';
+import LawBox from '../components/LawBox.astro';
+import { chapters } from '../data/chapters';
+---
+
+<Base>
+  <Sidebar />
+
+  <main class="ml-56 px-12 py-12 max-w-[900px]">
+
+    <!-- ── HERO ── -->
+    <section id="intro" class="pt-4 pb-16 scroll-mt-8 fade-up">
+      <p class="text-[11px] tracking-[0.2em] uppercase text-accent mb-4">
+        Programación Funcional · JavaScript
+      </p>
+      <h1 class="font-serif text-6xl font-bold text-bright leading-[1.05] mb-4">
+        Algebraic<br/>Data <em class="italic text-accent">Types</em>
+      </h1>
+      <p class="text-muted max-w-xl leading-relaxed mb-6">
+        Una guía práctica sobre los ADTs más importantes del paradigma funcional,
+        implementados desde cero en JavaScript moderno. Cada bloque de código es ejecutable.
+      </p>
+      <div class="flex flex-wrap gap-2">
+        <span class="badge badge-green">Functor</span>
+        <span class="badge badge-teal">Monoid</span>
+        <span class="badge badge-orange">Maybe</span>
+        <span class="badge badge-error">Either</span>
+        <span class="badge badge-purple">State</span>
+      </div>
+    </section>
+
+    <!-- Intro callout -->
+    <div class="mb-16 fade-up">
+      <p class="text-dim leading-loose mb-4">
+        En Programación Funcional, un <strong class="text-bright font-medium">Algebraic Data Type (ADT)</strong>
+        es una estructura que sigue leyes matemáticas precisas. Esto nos da garantías sobre el
+        comportamiento del código, facilita la composición y elimina clases enteras de bugs.
+      </p>
+      <div class="callout">
+        <span class="text-orange mr-2">◈</span>
+        En FP no controlamos flujos con <code>if/else</code> ni mutamos estado —
+        <strong class="text-bright">componemos funciones</strong> y modelamos los datos
+        con tipos que cargan la lógica.
+      </div>
+    </div>
+
+    <hr class="border-border mb-16" />
+
+    <!-- ── CHAPTERS ── -->
+    {chapters.map((ch) => (
+      <Chapter
+        id={ch.id}
+        num={ch.num}
+        title={ch.title}
+        subtitle={ch.subtitle}
+        type={ch.type}
+        typeColor={ch.typeColor}
+      >
+        <p class="text-dim leading-loose mb-4" set:html={ch.prose} />
+
+        {ch.lawHtml && (
+          <LawBox title={ch.lawTitle} accent={ch.lawAccent}>
+            <Fragment set:html={ch.lawHtml} />
+          </LawBox>
+        )}
+
+        <CodeBlock id={ch.id} code={ch.code} />
+
+        {ch.afterHtml && <Fragment set:html={ch.afterHtml} />}
+      </Chapter>
+    ))}
+
+  </main>
+</Base>
